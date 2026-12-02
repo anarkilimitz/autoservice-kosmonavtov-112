@@ -44,9 +44,39 @@
 
     <!-- Основной -->
     <script type="module" src="/js/main.js"></script>
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function (m, e, t, r, i, k, a) {
+            m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+            m[i].l = 1 * new Date();
+            for (var j = 0; j < document.scripts.length; j++) {
+                if (document.scripts[j].src === r) { return; }
+            }
+            k = e.createElement(t), a = e.getElementsByTagName(t)[0],
+                k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+        })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=114825333', 'ym');
+
+        ym(114825333, 'init', {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce: true,
+            trackLinks: true
+        });
+    </script>
+    <!-- /Yandex.Metrika counter -->
 </head>
 
 <body>
+    <!-- Yandex.Metrika noscript -->
+    <noscript>
+        <div>
+            <img src="https://mc.yandex.ru/watch/114825333" style="position:absolute; left:-9999px;" alt="" />
+        </div>
+    </noscript>
+    <!-- /Yandex.Metrika noscript -->
     <section class="privacy">
         <div class="container">
             <a href="/" class="privacy__back">← На главную</a>
@@ -67,8 +97,12 @@
                     <li>Имя;</li>
                     <li>Номер телефона;</li>
                     <li>Сообщение;</li>
-                    <li>Обезличенные данные о посетителях (в т.ч. файлы «cookie») с помощью сервисов интернет-статистики
-                        (Яндекс Метрика, Гугл Аналитика и других).</li>
+                    <li>
+                        Технические данные о посещении сайта: IP-адрес, сведения о браузере,
+                        устройстве, операционной системе, посещённых страницах и действиях
+                        на сайте, а также данные файлов cookie с использованием сервиса
+                        Яндекс Метрика.
+                    </li>
                 </ul>
 
                 <h3>3. Цели обработки</h3>
