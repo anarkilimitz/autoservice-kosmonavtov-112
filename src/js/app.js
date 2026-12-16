@@ -57,14 +57,52 @@ export function initForm() {
 		// Визуальное состояние загрузки
 		btn.classList.add('loading');
 		btn.disabled = true;
-		const oldText = btnTextEl.textContent;
 		btnTextEl.textContent = 'Отправка...';
 
-		// Сбор данных формы
-		const formData = new FormData(form);
-
 		try {
-			// Отправка на сервер (файл mail.php)
+			// Получение reCAPTCHA v3 token
+			const recaptchaToken = await new Promise((resolve, reject) => {
+				let attempts = 0;
+
+				const waitForRecaptcha = () => {
+					if (window.grecaptcha?.ready) {
+						window.grecaptcha.ready(async () => {
+							try {
+								const token = await window.grecaptcha.execute(
+									'6LfkHkkuAAAAANxnckbJdcDi83DH7vrNW-IoTEK7',
+									{ action: 'contact_form' }
+								);
+
+								resolve(token);
+							} catch (error) {
+								reject(error);
+							}
+						});
+
+						return;
+					}
+
+					if (attempts >= 50) {
+						reject(new Error('Не удалось загрузить защиту reCAPTCHA'));
+						return;
+					}
+
+					attempts++;
+					setTimeout(waitForRecaptcha, 100);
+				};
+
+				waitForRecaptcha();
+			});
+
+			if (!recaptchaToken) {
+				throw new Error('Не удалось проверить reCAPTCHA');
+			}
+
+			// Сбор данных формы
+			const formData = new FormData(form);
+			formData.append('recaptchaToken', recaptchaToken);
+
+			// Отправка на сервер
 			const response = await fetch('mail.php', {
 				method: 'POST',
 				body: formData,
@@ -73,20 +111,16 @@ export function initForm() {
 			const result = await response.json();
 
 			if (response.ok && result.status === 'success') {
-				
 				btnTextEl.textContent = 'Отправлено!';
-				// Можно добавить класс success для визуализации
 				form.reset();
 				validator.reset();
 
-				// Вернуть кнопку в исходное состояние через 3 сек
 				setTimeout(() => {
 					btn.classList.remove('loading');
 					btn.disabled = false;
 					btnTextEl.textContent = defaultBtnText;
 				}, 3000);
 			} else {
-				// ОШИБКА СЕРВЕРА
 				throw new Error(result.message || 'Ошибка сервера');
 			}
 		} catch (error) {
@@ -97,7 +131,7 @@ export function initForm() {
 			setTimeout(() => {
 				btn.classList.remove('loading');
 				btn.disabled = false;
-				btn.style.backgroundColor = ''; // Вернуть цвет
+				btn.style.backgroundColor = '';
 				btnTextEl.textContent = defaultBtnText;
 			}, 2000);
 		}

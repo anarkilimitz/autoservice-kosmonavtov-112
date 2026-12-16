@@ -51,6 +51,9 @@
 	<!-- Swiper -->
 	<script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 	<!-- <script defer src="https://unpkg.com/scrollreveal"></script> -->
+	 <!-- капча -->
+	<script src="https://www.google.com/recaptcha/api.js?render=6LfkHkkuAAAAANxnckbJdcDi83DH7vrNW-IoTEK7" async
+		defer></script>
 	<!-- Основной -->
 	<script type="module" src="/js/main.js"></script>
 	<!-- Yandex.Metrika counter -->
@@ -561,6 +564,11 @@
 			<h2 class="text-form">Связаться с нами</h2>
 			<button type="button" class="close-form btn-close">✖</button>
 			<form id="contactForm">
+				<!-- honeypot -->
+				<div class="website-field" aria-hidden="true">
+					<input type="text" name="website" tabindex="-1" autocomplete="off">
+				</div>
+
 				<div class="field">
 					<input type="text" name="firstName" placeholder=" " required class="ym-disable-keys">
 					<img src="icons/form/user.svg" alt="Имя" class="icon-form icon-default">
